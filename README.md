@@ -429,26 +429,45 @@ A --- B --- C --------- M  (main)
 ```text
 A --- B --- C --- D' --- E'  (feature)
 ```
-* **Explanation:** `git rebase` rewrites commit history by creating new commit hashes; rebasing a shared branch causes divergence and conflicts for collaborators working on the original history.
+* **Explanation:** **Merge vs Rebase**
+
+**Merge**
+- Joins two branches with a new commit
+- History stays as it was
+
+**Rebase**
+- Takes your commits and replays them on top of the other branch
+- Result is a straight line
+
+**Which one rewrites history?**
+
+Rebase, because D and E become new commits (D' and E') with new IDs
+
+**Why rebasing a shared branch is a problem**
+
+Your teammates still have the old commits, so their history no longer matches yours, and this causes:
+- conflicts
+- duplicate commits
+
 
 **Q48**
-* **a.** Missing write permissions on the repository, wrong cached credentials, or an expired/under-scoped token.
-* **b.** **Authentication** verifies identity (who you are); **authorization** verifies permissions (what actions you are allowed to perform).
+* **a.** Missing write permissions on the repository, wrong credentials
+* **b.** **Authentication** verifies identity (who you are) **authorization** verifies permissions (what actions you are allowed to perform)
 * **c.** `git remote -v`
 * **d.** No; GitHub requires a Personal Access Token (PAT) or SSH key for Git operations.
 * **e.**
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ed25519 -C "maahoth@gmail.com"
 git remote set-url origin git@github.com:company/robotics.git
 ```
-* **f.** No; an authenticated user still needs explicit repository write access.
-* **g.** No; `403` is a remote GitHub permission denial, and `sudo` searches `/root` instead of your user's credentials.
+* **f.** No; an authenticated user still needs explicit repository write access
+* **g.** No; `403` is a remote GitHub permission denial, and `sudo` searches `/root` instead of your user's credentials
 
 **Q49**
 * **a.** `git reflog`
 * **b.** `git reset --hard <COMMIT_HASH>`
-* **c.** No; uncommitted changes discarded with `--hard` are not stored in Git's object database.
-* **d.** `git log` displays the branch commit history; `git reflog` displays the local history of all `HEAD` pointer movements.
+* **c.** No, uncommitted changes discarded with `--hard` are not stored in Git's database
+* **d.** `git log` displays the branch commit history and `git reflog` displays the local history of all `HEAD` pointer movements
 
 **Q50**
 ```bash
@@ -463,7 +482,7 @@ chmod +x scripts/start.sh
 # 3. Synchronize with remote without losing local edits
 git stash push -m "Save params.yaml"
 git pull --rebase origin main
-git stash pop
+
 
 # 4. Ignore ROS 2 build directories
 echo "build/" >> .gitignore
@@ -475,4 +494,4 @@ git add .gitignore config/params.yaml scripts/start.sh
 git commit -m "Update params, make start.sh executable, and ignore build directories"
 git push origin main
 ```
-* **Why `sudo` everywhere and force-pushing to `main` are bad practice:** Running routine commands with `sudo` creates `root`-owned files that break normal user permissions and risks system damage; `git push --force` overwrites remote history and can permanently erase teammates' commits.
+* **Why `sudo` everywhere and force-pushing to `main` are bad practice:** Running commands with `sudo` creates `root`-owned files that break normal user permissions and risks system damage, `git push --force` overwrites remote history and can permanently erase teammates' commits
