@@ -556,7 +556,7 @@ The robot works using three main steps:
 
 ### Question 1: How can the robot distinguish between occupied and free space using LiDAR?
 
-**My answer:**
+** answer:**
 
 LiDAR measures distances in different directions.
 
@@ -567,7 +567,7 @@ The robot uses these measurements to identify where it can drive.
 
 ### Question 2: How can the robot determine the safest direction?
 
-**My answer:**
+**answer:**
 
 The Follow-the-Gap algorithm searches for open spaces between nearby walls.
 
@@ -575,7 +575,7 @@ The robot chooses a suitable gap that is wide enough for it to pass safely.
 
 ### Question 3: Is the farthest detected point always safe?
 
-**My answer:**
+** answer:**
 
 No. The farthest point is not always the safest direction.
 
@@ -585,7 +585,7 @@ The robot should consider the available space and its physical size before choos
 
 ### Question 4: How can the robot consider its physical width?
 
-**My answer:**
+** answer:**
 
 The robot must leave enough space between itself and the walls.
 
@@ -595,7 +595,7 @@ The selected gap must be wide enough for the robot to pass through.
 
 ### Question 5: How can the robot adjust its speed near sharp turns?
 
-**My answer:**
+** answer:**
 
 The robot should reduce its speed when it detects a sharp turn or a narrow area.
 
@@ -605,7 +605,7 @@ The speed should be adjusted according to the track conditions.
 
 ### Question 6: How can the robot navigate an unknown track without a map?
 
-**My answer:**
+** answer:**
 
 The robot can use real-time LiDAR readings to understand the space around it.
 
@@ -613,7 +613,7 @@ It does not need a predefined map or waypoints because it makes driving decision
 
 ### Question 7: How can the robot continuously update its decisions?
 
-**My answer:**
+** answer:**
 
 The robot repeats the same process while driving:
 
