@@ -496,7 +496,177 @@ git push origin main
 ```
 * **Why `sudo` everywhere and force-pushing to `main` are bad practice:** Running commands with `sudo` creates `root`-owned files that break normal user permissions and risks system damage, `git push --force` overwrites remote history and can permanently erase teammates' commits
 
-## Flowchart
 
-![Flowchart](Flowchart.png)
+# Autonomous Racing Robot Challenge
+
+## AI Assistance
+
+I used AI tools to help me understand the challenge, research possible solutions, and organize my ideas.
+
+I also used AI to learn about different algorithms and approaches that can be used for autonomous racing robots.
+
+The final design choices and explanations are based on my understanding of the project and the research I did with AI assistance.
+
+## 1. Project Introduction
+
+The goal of this project is to develop an autonomous racing robot that can drive around a racing track without human control.
+
+The robot must use a 2D LiDAR sensor to detect the track walls and decide how to drive.
+
+The track can have:
+- Straight sections.
+- Sharp and smooth turns.
+- Different track widths.
+- Left and right walls.
+
+The target speed is 5 m/s.
+
+The robot will use ROS 2 for communication and Gazebo for simulation.
+
+## 2. Why Did I Choose This Approach?
+
+I chose the Follow-the-Gap algorithm because it is a simple approach for beginners to understand.
+
+The main idea is to use LiDAR readings to find open spaces between the walls and choose a safe direction to drive.
+
+The robot does not need a predefined map or GPS. It makes decisions using real-time sensor readings.
+
+However, the algorithm needs safety checks to consider the robot's width and avoid getting too close to the walls.
+
+## 3. Robot Architecture
+
+The robot works using three main steps:
+
+### A. Sense
+- The LiDAR sensor measures distances around the robot.
+- It detects nearby walls and open spaces.
+
+### B. Think
+- The robot processes the LiDAR readings.
+- It finds available free space.
+- It chooses a safe driving direction.
+- It calculates a suitable speed.
+
+### C. Act
+- The robot controls the steering and motor.
+- It moves in the selected direction.
+- It repeats the process using new LiDAR readings.
+
+## 4. Research Questions
+
+### Question 1: How can the robot distinguish between occupied and free space using LiDAR?
+
+**My answer:**
+
+LiDAR measures distances in different directions.
+
+- Short distances usually mean that a wall or object is nearby.
+- Longer distances can mean that there is open space.
+
+The robot uses these measurements to identify where it can drive.
+
+### Question 2: How can the robot determine the safest direction?
+
+**My answer:**
+
+The Follow-the-Gap algorithm searches for open spaces between nearby walls.
+
+The robot chooses a suitable gap that is wide enough for it to pass safely.
+
+### Question 3: Is the farthest detected point always safe?
+
+**My answer:**
+
+No. The farthest point is not always the safest direction.
+
+For example, a far point could be inside a narrow space that the robot cannot pass through.
+
+The robot should consider the available space and its physical size before choosing a direction.
+
+### Question 4: How can the robot consider its physical width?
+
+**My answer:**
+
+The robot must leave enough space between itself and the walls.
+
+A safety margin should be added to avoid collisions.
+
+The selected gap must be wide enough for the robot to pass through.
+
+### Question 5: How can the robot adjust its speed near sharp turns?
+
+**My answer:**
+
+The robot should reduce its speed when it detects a sharp turn or a narrow area.
+
+It can drive closer to the target speed of 5 m/s on safe straight sections.
+
+The speed should be adjusted according to the track conditions.
+
+### Question 6: How can the robot navigate an unknown track without a map?
+
+**My answer:**
+
+The robot can use real-time LiDAR readings to understand the space around it.
+
+It does not need a predefined map or waypoints because it makes driving decisions based on the space it detects.
+
+### Question 7: How can the robot continuously update its decisions?
+
+**My answer:**
+
+The robot repeats the same process while driving:
+
+1. Read new LiDAR data.
+2. Detect free space.
+3. Choose a safe direction.
+4. Calculate a suitable speed.
+5. Control the steering and motor.
+6. Move the car and repeat.
+
+This allows the robot to react to changes in the track.
+
+## 5. Vehicle Model
+
+I chose the Ackermann steering system because it is commonly used in racing cars.
+
+The front wheels control the steering direction, while the rear wheels provide the driving force.
+
+I also considered the Kinematic Bicycle Model as a simple mathematical model to understand the movement of the car.
+
+## 6. Control System
+
+The robot needs to control both steering and speed.
+
+### Steering Control
+
+A Proportional (P) controller can be used to adjust the steering according to the difference between the current direction and the selected driving direction.
+
+### Speed Control
+
+A PID controller can be used to control the motor speed and help the robot follow the desired speed.
+
+The desired speed should be reduced near sharp turns and narrow areas.
+
+## 7. Selected Algorithms and Components
+
+| Component | Selected Approach |
+|---|---|
+| Sensor | 2D LiDAR |
+| Navigation Algorithm | Follow-the-Gap |
+| Vehicle Model | Kinematic Bicycle Model |
+| Steering | P Controller |
+| Speed Control | PID Controller |
+| Framework | ROS 2 |
+| Simulation | Gazebo |
+| Target Speed | 5 m/s |
+
+## 8. Robot Decision Flowchart
+
+The following flowchart explains how the robot makes driving decisions and continuously updates them using new LiDAR measurements.
+
+![Robot Decision Flowchart](Flowchart.png)
+
+
+
 
