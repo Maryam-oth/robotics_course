@@ -665,7 +665,7 @@ The desired speed should be reduced near sharp turns and narrow areas.
 
 The following flowchart explains how the robot makes driving decisions and continuously updates them using new LiDAR measurements.
 
-![Robot Decision Flowchart](Flowchart.png)
+![Robot Decision Flowchart](sys.jpeg)
 
 
 
