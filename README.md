@@ -668,5 +668,24 @@ The following flowchart explains how the robot makes driving decisions and conti
 ![Robot Decision Flowchart](sys.jpeg)
 
 
+1- Perception — What can the robot see?
+- Input: 2D LiDAR measurements.
+- The robot reads distances to the track walls.
+- It identifies open and blocked directions.
+- Output: information about the nearby drivable space.
 
+
+2- Planning — What should the robot do?
+- Input: information from Perception.
+- Select a safe driving direction.
+- Decide the desired speed based on the available space and turn.
+- Output: target direction and target speed.
+A possible algorithm is Follow-the-Gap.
+
+
+3- Control — How does the robot move?
+- Input: target direction and speed.
+- Calculate steering and motor commands.
+- Send commands to the car.
+- Output: steering and speed commands.
 
