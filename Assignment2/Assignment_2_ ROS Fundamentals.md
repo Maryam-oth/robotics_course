@@ -208,11 +208,11 @@ Isolate the topics for each robot by adding a unique prefix when naming the topi
 
 **Q14.** A student makes the following statements, Identify and explain the incorrect or oversimplified statements.
 
-> Topics are always asynchronous: Oversimplified, There is a case related to the execution of publishing messages, when the buffer is full of data, the publisher will get stuck and wait until the buffer is clear for the next message, which behaves synchronously.&nbsp;
+ Topics are always asynchronous: Oversimplified, There is a case related to the execution of publishing messages, when the buffer is full of data, the publisher will get stuck and wait until the buffer is clear for the next message, which behaves synchronously.&nbsp;
 
-> services are always synchronous: Oversimplified, a client usually waits for the response, but ROS 2 also provides asynchronous service calls, so the client does not have to block while waiting, the client can run other tasks while waiting.&nbsp;
+services are always synchronous: Oversimplified, a client usually waits for the response, but ROS 2 also provides asynchronous service calls, so the client does not have to block while waiting, the client can run other tasks while waiting.&nbsp;
 
-> &nbsp;TCP is always better than UDP:False, Each protocol has an advantage and neither one is always better, it depends on the job. TCP guarantees delivery, which makes it slow when packets get lost because it pauses to resend them. For real-time robots, UDP is often better because sending the newest data fast is more important than waiting for old data.&nbsp;
+ &nbsp;TCP is always better than UDP:False, Each protocol has an advantage and neither one is always better, it depends on the job. TCP guarantees delivery, which makes it slow when packets get lost because it pauses to resend them. For real-time robots, UDP is often better because sending the newest data fast is more important than waiting for old data.&nbsp;
 
 > &nbsp;&nbsp;DDS is another transport protocol like TCP:False,DDS is middleware, not a transport protocol. It handles how nodes find each other and manage data, and it actually uses transport protocols like UDP or TCP underneath to send the messages across the network.&nbsp;
 
