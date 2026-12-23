@@ -1,4 +1,4 @@
-# **Maryam Alothman **
+# **Maryam Alothman**
 # **ROS Fundamentals**
 
 **Topics:** ROS, Nodes, Topics, Services, TCP, UDP and DDS
