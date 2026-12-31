@@ -779,7 +779,7 @@ nodes will not be able to find each other automatically, So topics stay disconne
 
 5. What happens if the two computers use different `ROS_DOMAIN_ID` values under normal DDS discovery?
 
-Since they are on different domains, DDS isolate their traffic into two different domains, so they will not discover each other or exchange messages
+Since they are on different domains, DDS separated them into two different domains, so they will not discover each other or exchange messages
 
 6. Can communication still be configured if multicast is unavailable? Explain conceptually.
 
