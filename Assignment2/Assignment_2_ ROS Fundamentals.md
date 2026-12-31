@@ -1,4 +1,4 @@
-# **Maryam Alothman **
+# **Maryam Alothman**
 # **ROS Fundamentals**
 
 **Topics:** ROS, Nodes, Topics, Services, TCP, UDP and DDS
@@ -214,7 +214,7 @@ services are always synchronous: Oversimplified, a client usually waits for the 
 
  &nbsp;TCP is always better than UDP:False, Each protocol has an advantage and neither one is always better, it depends on the job. TCP guarantees delivery, which makes it slow when packets get lost because it pauses to resend them. For real-time robots, UDP is often better because sending the newest data fast is more important than waiting for old data.&nbsp;
 
-> &nbsp;&nbsp;DDS is another transport protocol like TCP:False,DDS is middleware, not a transport protocol. It handles how nodes find each other and manage data, and it actually uses transport protocols like UDP or TCP underneath to send the messages across the network.&nbsp;
+ &nbsp;&nbsp;DDS is another transport protocol like TCP:False,DDS is middleware, not a transport protocol. It handles how nodes find each other and manage data, and it actually uses transport protocols like UDP or TCP underneath to send the messages across the network.&nbsp;
 
 &nbsp;
 
