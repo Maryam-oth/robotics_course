@@ -1183,7 +1183,7 @@ Your diagram must include:
 - Action clients and servers  
 - Direction of communication
 
-![][image2]
+![ROS 2 communication diagram](System_stacks.png)
 
 &nbsp;
 
